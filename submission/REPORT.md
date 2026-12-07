@@ -3,7 +3,7 @@
 Nhóm: ADC (Trịnh Minh Đức 2A202604078, Võ Trần Công 2A202604026) · Máy: Colab Tesla T4 (train), Kaggle T4 (so sánh §3, export §4) · Adapter: live do nhóm train (`n21-lora`)
 Đường: LogiX · Model: Qwen/Qwen3-0.6B
 Repo: K5-L3B-Track3-Day21-ADC-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: adapter `n21-lora`: https://drive.google.com/file/d/1Zd5pA6_dlqUcefrtVPsz4hBkUwGaGqys/view?usp=sharing · GGUF: [điền link] · Công cụ AI đã dùng: Claude (Claude Code) để đọc code, chia việc, gỡ lỗi OOM và soạn nháp văn bản; số liệu lấy từ `results/` và log train, nhóm đã đọc lại phần nhận xét
+Link adapter / GGUF: adapter `n21-lora`: https://drive.google.com/file/d/1Zd5pA6_dlqUcefrtVPsz4hBkUwGaGqys/view?usp=sharing · GGUF: Q4_K_M (396.7 MB): https://drive.google.com/file/d/1PaTyVkIbeOHnKSblqARa3ib8l3tREBbG/view?usp=sharing, Q8_0 (639.4 MB): https://drive.google.com/file/d/1D195RWXwbRbDM4KyDVk4jtLyc6cnRWAy/view?usp=sharing · Công cụ AI đã dùng: Claude (Claude Code) để đọc code, chia việc, gỡ lỗi OOM và soạn nháp văn bản; số liệu lấy từ `results/` và log train, nhóm đã đọc lại phần nhận xét
 
 ## 1 · Mask audit
 Ở mode `decision`, chỉ quyết định cuối của mỗi dòng mang loss: 37 / 1194 token (3.1%), gồm một khối `<tool_call>` và `<|im_end|>` (row A-0002, bước 3/4). System prompt, câu người dùng, các lượt gọi tool trước đó và mọi `<tool_response>` bị loại khỏi loss nhưng vẫn là context. Tool result bị loại vì đó là dữ liệu database trả về, không phải thứ model sinh ra; train lên nó là dạy model tự bịa observation. Với `--mode everything` thì 100% token mang loss, kể cả tool result. Prompt lúc inference là prefix của text lúc train (chi tiết và nhận xét: `submission/mask_audit.md`).
