@@ -4,8 +4,8 @@ Tên nhóm: ADC · Lớp: L3B · Repo: K5-L3B-Track3-Day21-ADC-LoRASFT
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | Trịnh Minh Đức (trưởng nhóm) | 2A202604078 | CP1 mask audit · CP2 train LoRA (live) · REPORT header, §1, §2 | [có / chưa] |
-| 2 | Võ Trần Công | 2A202604026 | CP3 so sánh base vs adapted · CP4 export GGUF · REPORT §3, §4, §5 | [có / chưa] |
+| 1 | Trịnh Minh Đức (trưởng nhóm) | 2A202604078 | CP1 mask audit · CP2 train LoRA (live) · REPORT header, §1, §2 | có |
+| 2 | Võ Trần Công | 2A202604026 | CP3 so sánh base vs adapted · CP4 export GGUF · REPORT §3, §4, §5 | có |
 
 Phân công chi tiết: xem [PHAN_CONG.md](PHAN_CONG.md).
 
