@@ -1,12 +1,12 @@
 # LAB 21 · Báo cáo (1 trang)
 
-Nhóm: [điền tên thành viên] · Máy: [điền: Colab T4 / GPU / Mac / CPU] · Adapter: [điền: live do nhóm train / recorded của GV]
-Đường: [điền: LogiX / tự do: dữ liệu của nhóm, benchmark của nhóm, hay cả hai] · Model: [điền: Qwen3-0.6B hoặc model nhóm chọn]
-Repo: [điền tên repo theo SUBMISSION.md] · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: adapter `n21-lora`: https://drive.google.com/file/d/1Zd5pA6_dlqUcefrtVPsz4hBkUwGaGqys/view?usp=sharing · GGUF: [điền link] · Công cụ AI đã dùng: [điền, hoặc "không"]
+Nhóm: ADC (Trịnh Minh Đức 2A202604078, Võ Trần Công 2A202604026) · Máy: Colab Tesla T4 (train), Kaggle T4 (so sánh §3, export §4) · Adapter: live do nhóm train (`n21-lora`)
+Đường: LogiX · Model: Qwen/Qwen3-0.6B
+Repo: K5-L3B-Track3-Day21-ADC-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
+Link adapter / GGUF: adapter `n21-lora`: https://drive.google.com/file/d/1Zd5pA6_dlqUcefrtVPsz4hBkUwGaGqys/view?usp=sharing · GGUF: [điền link] · Công cụ AI đã dùng: Claude (Claude Code) để đọc code, chia việc, gỡ lỗi OOM và soạn nháp văn bản; số liệu lấy từ `results/` và log train, nhóm đã đọc lại phần nhận xét
 
 ## 1 · Mask audit
-[viết 2–3 câu: phần nào được tính loss, phần nào bị loại, vì sao]
+Ở mode `decision`, chỉ quyết định cuối của mỗi dòng mang loss: 37 / 1194 token (3.1%), gồm một khối `<tool_call>` và `<|im_end|>` (row A-0002, bước 3/4). System prompt, câu người dùng, các lượt gọi tool trước đó và mọi `<tool_response>` bị loại khỏi loss nhưng vẫn là context. Tool result bị loại vì đó là dữ liệu database trả về, không phải thứ model sinh ra; train lên nó là dạy model tự bịa observation. Với `--mode everything` thì 100% token mang loss, kể cả tool result. Prompt lúc inference là prefix của text lúc train (chi tiết và nhận xét: `submission/mask_audit.md`).
 
 ## 2 · Train
 Config: LoRA r=16, α=32, target all-linear (attention + MLP), lr 2e-4, 1 epoch, effective batch 8, fp16 trên Colab Tesla T4 (adapter live, nhóm tự train) · rows: 1040 · thời gian: 11.9 phút (714 giây, 130 step).
